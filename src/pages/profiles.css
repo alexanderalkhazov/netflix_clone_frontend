@@ -1,0 +1,21 @@
+.page__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 82px);
+}
+
+.profiles__container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.profiles__container div  {
+    cursor: pointer;
+    transition: 0.3s ease-out;
+}
+
+.profiles__container div:hover  {
+    opacity: 0.5;
+}
