@@ -2,22 +2,24 @@ import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import Profiles from './pages/profiles'
 import Home from './pages/home'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import { getUserContext } from './context/UserContext'
 
 const App = () => {
-
   const navigate = useNavigate();
-  const [isInitiedFromProfiles, setIsInitiedFromProfiles] = useState(false)
+  const userContext = getUserContext()
 
   useEffect(() => {
-    if (!isInitiedFromProfiles) {
-      navigate('profiles')
+    if (!userContext) return;
+
+    if (!userContext.user) {
+      navigate('profiles', { replace: true })
     } else {
-      navigate('home')
+      navigate('home', { replace: true })
     }
-  }, [])
+  }, [userContext.user])
 
   return (
     <>
